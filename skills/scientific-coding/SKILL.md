@@ -1,34 +1,27 @@
 ---
 name: scientific-coding
-description: Implement, modify, and validate scientific research code while prioritizing minimal changes, readability, scientific correctness, and human understanding. Use when developing, debugging, refactoring, or extending research software.
+description: Implement, debug, and validate scientific models, simulations, and numerical methods when correctness depends on equations, units, scientific assumptions, or numerical precision.
 ---
 
 # Scientific coding
 
-Accelerate research while maintaining human understanding, scientific correctness, and a small, readable codebase.
-
 ## 1. Investigate
 
-- Inspect the relevant code before editing.
-- Understand the existing implementation and its purpose.
+- Inspect the relevant code and identify the scientific result it should produce.
 - Identify the underlying mathematical and scientific assumptions.
 - Determine whether existing code can be reused or simplified.
 - Identify uncertainties rather than guessing.
 
 ## 2. Plan
 
-- Propose the smallest change that satisfies the request.
-- Identify which files and functions need modification.
-- Explain important implementation decisions.
+- Identify the smallest change that satisfies the request.
 - Define how correctness will be verified.
-- For nontrivial changes, wait for human approval before implementing.
+- If the request doesn't already authorize it, seek approval before changing scientific assumptions or public interfaces, introducing significant dependencies, or making other consequential design decisions.
 
 ## 3. Implement
 
 - Prefer simple, explicit, readable Python.
 - Implement one logical change at a time.
-- Minimize changes to existing code.
-- Prefer modifying existing functionality over adding new functionality.
 - Avoid unnecessary abstractions, classes, wrappers, dependencies, and configuration files.
 - Remove obsolete code made redundant by the current change.
 - Use meaningful variable names and consistent mathematical notation.
@@ -36,7 +29,6 @@ Accelerate research while maintaining human understanding, scientific correctnes
 - Do not refactor unrelated code.
 - Do not modify README.md without explicit permission.
 - Do not create unnecessary documentation files.
-- Ask before introducing dependencies or changing public interfaces.
 - Do not commit or push without permission.
 
 ## 4. Validate
@@ -53,31 +45,10 @@ Accelerate research while maintaining human understanding, scientific correctnes
 
 ## 5. Review
 
-Inspect the final diff and ask:
-
-- Is every change necessary?
-- Could the implementation be simpler?
-- Is there unnecessary or duplicated code?
-- Are the scientific assumptions correct and explicit?
-- Is there sufficient evidence of correctness?
-- Can a human understand and maintain the implementation?
+Inspect the final diff for unnecessary changes, unclear scientific assumptions, and gaps in the evidence for correctness.
 
 Do not expand the scope to address unrelated issues. Report them separately.
 
 ## 6. Report
 
-Provide a concise summary of:
-
-- What changed and why.
-- Files modified.
-- Important scientific and implementation decisions.
-- Tests performed and their results.
-- Remaining uncertainties or concerns.
-
-Do not generate lengthy reports unless requested.
-
-## Guiding principle
-
-Delegate implementation, not understanding. Delegate repetitive work, not scientific judgment.
-
-The human should understand and be able to maintain all code produced.
+Briefly explain what changed, which files were modified, and why the scientific and implementation choices matter. Report tests performed, their results, and remaining uncertainties.

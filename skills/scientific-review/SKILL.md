@@ -1,6 +1,6 @@
 ---
 name: scientific-review
-description: Critically review scientific code for mathematical, physical, statistical, and numerical correctness. Use when auditing research software, reviewing implementations, or investigating potentially incorrect scientific results.
+description: Independently assess the mathematical, physical, statistical, and numerical correctness of scientific code when auditing an implementation or investigating questionable results.
 ---
 
 # Scientific code review
@@ -42,15 +42,23 @@ Do not assume that existing comments, documentation, or tests are correct.
 
 ## 4. Report
 
-Classify findings as:
+Rate each finding on two independent dimensions. Assess severity assuming the issue is real, then rate how strongly the evidence supports it.
 
-- Critical: invalidates scientific results.
-- Major: potentially changes scientific conclusions.
-- Minor: limited impact or maintainability concern.
-- Unverified: insufficient evidence to establish correctness.
+### Severity
 
-For each finding, provide:
+- **Critical** — Invalidates scientific results.
+- **Major** — Could change scientific conclusions.
+- **Minor** — Has limited impact or concerns maintainability.
 
+### Confidence
+
+- **Confirmed** — A derivation, code trace, or reproducible example demonstrates the error.
+- **Probable** — Evidence points to an error, but a plausible alternative explanation remains.
+- **Unverified** — A specific concern requires more evidence to assess.
+
+### Finding details
+
+- Severity and confidence, with supporting evidence.
 - Relevant file and line numbers.
 - Explanation of the issue.
 - Potential scientific consequences.

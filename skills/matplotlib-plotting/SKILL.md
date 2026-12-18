@@ -1,4 +1,7 @@
 ---
+name: matplotlib-plotting
+description: Create, edit, and verify scientific figures in Matplotlib while preserving data, units, and uncertainty information.
+---
 
 # Scientific plotting with Matplotlib
 
@@ -9,14 +12,12 @@ Produce scientifically accurate, visually clear, and reproducible figures with m
 - Use Matplotlib with `import matplotlib.pyplot as plt`.
 - Prefer the object-oriented interface (`fig, ax = plt.subplots()`).
 - Keep plotting code simple, explicit, and self-contained.
-- Avoid unnecessary helper functions, classes, and wrappers.
 - Reuse existing plotting conventions and styles.
 - Separate data processing from visualization.
 - Do not modify the underlying data simply to improve a figure's appearance.
 
 ## 2. Figure aesthetics
 
-- Prioritize clarity over decoration.
 - Use consistent font sizes, line widths, and marker sizes.
 - Use meaningful, distinguishable, colourblind-friendly colours.
 - Maintain consistent colours for the same physical quantities across figures.
@@ -41,17 +42,8 @@ Produce scientifically accurate, visually clear, and reproducible figures with m
 
 ## 4. Code organization
 
-Organize plotting code in the following order:
-
-1. Imports.
-2. Plotting parameters.
-3. Figure and axes creation.
-4. Plotting data.
-5. Labels, limits, legends, and formatting.
-6. Saving and displaying.
-
-- Group adjustable plotting parameters near the top.
-- Avoid scattering magic numbers throughout the code.
+- Group adjustable plotting parameters after imports.
+- For new scripts, create the axes, plot the data, then format and save the figure.
 - Use loops for genuinely repetitive plotting operations.
 - Do not introduce abstractions for simple, one-off figures.
 - In notebooks, keep plotting and computationally expensive analysis in separate cells.
@@ -93,12 +85,6 @@ Do not claim to have visually inspected a figure unless it was actually rendered
 
 ## 8. Communication
 
-- Keep explanations concise.
-- Explain important visualization decisions.
+- Briefly explain important visualization decisions.
 - Identify any assumptions or transformations applied to the data.
 - Report the output location when saving figures.
-- Do not generate unnecessary documentation.
-
-## Guiding principle
-
-A scientific figure should communicate the physics, not demonstrate the complexity of the plotting code.
