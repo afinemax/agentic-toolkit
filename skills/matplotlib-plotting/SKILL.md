@@ -12,11 +12,23 @@ Produce scientifically accurate, visually clear, and reproducible figures with m
 - Use Matplotlib with `import matplotlib.pyplot as plt`.
 - Prefer the object-oriented interface (`fig, ax = plt.subplots()`).
 - Keep plotting code simple, explicit, and self-contained.
-- Reuse existing plotting conventions and styles.
 - Separate data processing from visualization.
 - Do not modify the underlying data simply to improve a figure's appearance.
 
 ## 2. Figure aesthetics
+
+For new figures, default to `3blue1brown` from [afinemax/plt_configs](https://github.com/afinemax/plt_configs). Honour explicit style requests and preserve the style of existing figures when editing them.
+
+Apply the style before creating any figures or axes. Let it set the background, colour cycle, fonts, layout, and export defaults.
+
+```python
+import matplotlib.pyplot as plt
+
+plt.style.use("3blue1brown")
+fig, ax = plt.subplots()
+```
+
+If the style is missing from `plt.style.available`, pass the path to the local `plt_configs/styles/3blue1brown.mplstyle` file to `plt.style.use()`. For installation by name, run `python install.py` from the `plt_configs` root in the plotting environment. In an open notebook, call `plt.style.reload_library()` after installation.
 
 - Use consistent font sizes, line widths, and marker sizes.
 - Use meaningful, distinguishable, colourblind-friendly colours.
@@ -64,7 +76,7 @@ Produce scientifically accurate, visually clear, and reproducible figures with m
 - Save figures before calling `plt.show()`.
 - Avoid generating unnecessary output formats or duplicate figures.
 - Preserve existing output paths and naming conventions.
-- Use transparent backgrounds when requested.
+- Use transparent backgrounds when requested. For the default style, select `3blue1brown_transparent`.
 
 ## 7. Verification
 
